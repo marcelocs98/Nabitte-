@@ -1,0 +1,6 @@
+{
+  "name": "NABITTÊ — Saladas Personalizadas & Sucos Naturais",
+  "description": "Plataforma de pedidos online da NABITTÊ. Monte sua salada personalizada, escolha sucos naturais da polpa e finalize seu pedido pelo WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
