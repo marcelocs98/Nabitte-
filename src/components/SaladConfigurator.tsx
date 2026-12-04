@@ -62,7 +62,8 @@ const CATEGORY_HEADINGS: Record<IngredientCategory, { title: string; subtitle: s
   },
   proteinas: {
     title: 'Escolha as Proteínas',
-    subtitle: 'Escolha até 2 opções incluídas (opcional). Nenhuma proteína vem marcada por padrão.',
+    subtitle:
+      'Escolha até 2 opções incluídas (opcional). Frango em cubos e Iscas de carne não podem ser combinados juntos; você pode combinar qualquer um deles com outra proteína.',
   },
   carboidrato: {
     title: 'Escolha o Carboidrato',
@@ -234,6 +235,22 @@ export function SaladConfigurator({
         `Limite incluído de ${limit.max} ${limit.max === 1 ? 'opção' : 'opções'} em ${limit.label} atingido. Para acrescentar mais itens, utilize a etapa 08. Adicionais.`
       );
       return;
+    }
+
+    // Enforce mutual exclusion between Frango em cubos and Iscas de carne
+    if (category === 'proteinas') {
+      if (ingredientId === 'frango-cubos' && current.includes('iscas-carne')) {
+        setLimitNotice(
+          'Não é possível escolher Frango em cubos e Iscas de carne na mesma seleção. Você pode combinar Iscas de carne com outra proteína.'
+        );
+        return;
+      }
+      if (ingredientId === 'iscas-carne' && current.includes('frango-cubos')) {
+        setLimitNotice(
+          'Não é possível escolher Iscas de carne e Frango em cubos na mesma seleção. Você pode combinar Frango em cubos com outra proteína.'
+        );
+        return;
+      }
     }
 
     setSalad((prev) => ({
@@ -724,6 +741,13 @@ export function SaladConfigurator({
                         limit.max > 1 &&
                         salad[activeIngredientCategory].length >= limit.max &&
                         !isSelected;
+                      const isProteinConflict =
+                        activeIngredientCategory === 'proteinas' &&
+                        !isSelected &&
+                        ((item.id === 'frango-cubos' &&
+                          salad.proteinas.includes('iscas-carne')) ||
+                          (item.id === 'iscas-carne' &&
+                            salad.proteinas.includes('frango-cubos')));
 
                       return (
                         <button
@@ -736,14 +760,20 @@ export function SaladConfigurator({
                           className={`flex items-center justify-between gap-3 p-4 rounded-xl border text-left transition-all duration-150 cursor-pointer min-h-[64px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A3A2A] ${
                             isSelected
                               ? 'border-[#1A3A2A] ring-1 ring-[#1A3A2A] bg-[#F1F5F0]'
-                              : atLimit
-                                ? 'border-[#E5E2D9] bg-[#F8F7F3]/70 opacity-75 hover:border-[#C9C4B8]'
+                              : isProteinConflict || atLimit
+                                ? 'border-[#E5E2D9] bg-[#F8F7F3]/70 opacity-65 hover:border-[#C9C4B8]'
                                 : 'border-[#E5E2D9] bg-[#F8F7F3] hover:border-[#9CA895] hover:bg-white'
                           }`}
                         >
                           <div className="min-w-0">
                             <p className="text-sm font-semibold text-[#1B1E1B]">{item.name}</p>
-                            {item.note ? (
+                            {isProteinConflict ? (
+                              <p className="text-xs text-[#7A1E1E] mt-0.5">
+                                {item.id === 'frango-cubos'
+                                  ? 'Não combina com Iscas de carne'
+                                  : 'Não combina com Frango em cubos'}
+                              </p>
+                            ) : item.note ? (
                               <p className="text-xs text-[#5A5F58] mt-0.5">{item.note}</p>
                             ) : (
                               <p className="text-xs text-[#5C6F4E] mt-0.5">

@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { DEFAULT_STORE_CONFIG } from '../config/storeConfig';
 import type { StoreConfig } from '../types/nabitte';
 
-const STORE_CONFIG_STORAGE_KEY = 'nabitte_store_config_v2';
+const STORE_CONFIG_STORAGE_KEY = 'nabitte_store_config_v3';
 
 interface StoreContextValue {
   config: StoreConfig;

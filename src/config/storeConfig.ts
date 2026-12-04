@@ -69,20 +69,7 @@ export const DEFAULT_STORE_CONFIG: StoreConfig = {
     ],
     proteinas: [
       { id: 'ovo-caipira', name: 'Ovo caipira', category: 'proteinas', available: true },
-      {
-        id: 'frango-cubos',
-        name: 'Frango em cubos',
-        category: 'proteinas',
-        note: 'Corte em cubos grelhados',
-        available: true,
-      },
-      {
-        id: 'frango-iscas',
-        name: 'Frango em iscas',
-        category: 'proteinas',
-        note: 'Corte em tiras grelhadas',
-        available: true,
-      },
+      { id: 'frango-cubos', name: 'Frango em cubos', category: 'proteinas', available: true },
       { id: 'iscas-carne', name: 'Iscas de carne', category: 'proteinas', available: true },
       { id: 'queijo-mussarela', name: 'Queijo mussarela', category: 'proteinas', available: true },
       { id: 'ovo-codorna', name: 'Ovo de codorna', category: 'proteinas', available: true },
